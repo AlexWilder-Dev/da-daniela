@@ -49,6 +49,8 @@ Left out: "Madonna and Kylie Minogue" as past customers (delivery-app copy, noth
 
 - `photos/room-w9maidavale.jpg`: the dining room, from their W9 Maida Vale listing. *First screen, link preview, and the source of the blossom.*
 
+Their own [gallery](https://dadaniela.co.uk/gallery/) and About pages hold 27 more, uploaded in June 2021. The site blocks automated downloads, so none have been seen or used. Ask the restaurant for the originals, or save them from the page by hand into `photos/`.
+
 ## Design reasoning
 
 - **The blossom is the building.** It is the first thing anyone sees in the room, so it does on the page what it does there: hangs from the top edge and grows out over everything. It is cut from their photograph and laid back exactly over it, so it runs out of the frame. Nothing is drawn.
