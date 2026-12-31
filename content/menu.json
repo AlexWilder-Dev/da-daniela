@@ -1,0 +1,71 @@
+[
+  { "id": "pizza", "title": "Pizza", "colour": "#958fc8", "items": [
+    { "name": "Da Daniela", "text": "Tomato, mozzarella and spicy Calabrian salami" },
+    { "name": "La Calabria", "text": "Tomato, nduja and caciocavallo" },
+    { "name": "Tropea", "text": "Mozzarella, gorgonzola and Tropea onion" },
+    { "name": "Friarielli", "text": "Wild broccoli, mozzarella and sausage" },
+    { "name": "Mamma Mia", "text": "Tomato, mozzarella, nduja and friarielli" },
+    { "name": "Maradona", "text": "Tomato, burrata, a little mozzarella and homemade pesto" },
+    { "name": "Rossi 46", "text": "Tomato, buffalo mozzarella and wild rocket" },
+    { "name": "Lorenzo 10", "text": "Tomato, mozzarella, chicken, red onion and blue cheese" },
+    { "name": "Tartufo", "text": "Tomato, mozzarella, asparagus, egg and fresh truffle" },
+    { "name": "Zola", "text": "Mozzarella, gorgonzola, pear and walnuts" },
+    { "name": "Mortadella", "text": "Mozzarella, mortadella and pistachio" },
+    { "name": "Valtellina", "text": "Tomato, mozzarella, bresaola, rocket and shaved parmesan" },
+    { "name": "Cruda", "text": "Mozzarella, cherry tomato, rocket, Parma ham and shaved parmesan" },
+    { "name": "Rustica", "text": "Tomato, mozzarella and Italian sausage" },
+    { "name": "Capricciosa", "text": "Tomato, mozzarella, mushrooms, artichokes and ham" },
+    { "name": "Quattro formaggi", "text": "Mozzarella, gorgonzola, smoked mozzarella and more" },
+    { "name": "Vegetariana", "text": "Tomato, mozzarella and grilled vegetables" },
+    { "name": "Napoli", "text": "Tomato, mozzarella, oregano, garlic, capers, anchovies and olives" },
+    { "name": "Margherita", "text": "Tomato, mozzarella and basil" },
+    { "name": "Marinara", "text": "Tomato, garlic and basil" },
+    { "name": "Calzone classic", "text": "Prosciutto, mozzarella and tomato" },
+    { "name": "Calzone special", "text": "Tomato, nduja, mozzarella, spicy salami and gorgonzola" }
+  ] },
+  { "id": "starters", "title": "Starters", "colour": "#fff991", "items": [
+    { "name": "Focaccia Vale", "text": "Crudo, bufala, pomodorini" },
+    { "name": "Focaccia Ciccio", "text": "Bufala, pomodorini and bresaola" },
+    { "name": "Garlic focaccia", "text": "Garlic, olive oil and parsley" },
+    { "name": "Fritto all’italiana", "text": "Potato croquettes and arancini" },
+    { "name": "Burrata e melanzane", "text": "Burrata with sautéed aubergine and tomato sauce" },
+    { "name": "Bruschetta Daniela", "text": "Garlic, olive oil, tomato and oregano" },
+    { "name": "Lamb meatballs", "text": "In tomato sauce, with bread" },
+    { "name": "Bresaola punta d’anca", "text": "Dry-cured beef on rocket with shaved parmesan, lemon and black pepper" },
+    { "name": "Antipasto italiano", "text": "Parma ham, mortadella, salami, olives, grilled vegetables and cheese" },
+    { "name": "Vegetable soup" },
+    { "name": "Marinated olives" },
+    { "name": "Garlic bread" }
+  ] },
+  { "id": "pasta", "title": "Oven & pasta", "colour": "#d7f1d9", "items": [
+    { "name": "Beef lasagna" },
+    { "name": "Risotto of the season" },
+    { "name": "Linguine alle vongole", "text": "Clams, chilli, garlic, cherry tomatoes and basil" },
+    { "name": "Spaghetti carbonara", "text": "Bacon, egg, onion, parmesan and pecorino" },
+    { "name": "Penne nduja", "text": "Tomato, nduja, garlic, onion, basil and parmesan" },
+    { "name": "Penne al pomodoro", "text": "Tomato, garlic, onion, basil and parmesan" },
+    { "name": "Linguine with sardines", "text": "Tomato, garlic and a touch of chilli" },
+    { "name": "Spaghetti bolognese" },
+    { "name": "Penne siciliana", "text": "Aubergine, mozzarella, tomato and basil" },
+    { "name": "Spaghetti frutti di mare", "text": "Clams, prawns, squid, garlic, tomato and basil" },
+    { "name": "Gnocchi with homemade pesto" },
+    { "name": "Linguine with artichokes" },
+    { "name": "Spaghetti with prawns" }
+  ] },
+  { "id": "mains", "title": "Mains", "colour": "#fddef0", "items": [
+    { "name": "Parmigiana di melanzane", "text": "Baked aubergine, mozzarella and tomato, with toasted bread" },
+    { "name": "Merluzzo al sugo", "text": "Cod in rich tomato sauce with black olives, capers and chilli" },
+    { "name": "Chicken escalope", "text": "Or grilled, with steamed vegetables and side salad" }
+  ] },
+  { "id": "salads", "title": "Salads", "colour": "#bdeafb", "items": [
+    { "name": "Italia", "text": "Avocado, buffalo mozzarella, basil and tomato" },
+    { "name": "Pere & noci", "text": "Pear, walnut, goat’s cheese, cherry tomatoes and mixed leaves" },
+    { "name": "Cipolla di Tropea", "text": "Tropea onion, tomato, balsamic and olive oil" },
+    { "name": "Verde", "text": "Butter lettuce, avocado and vinaigrette" },
+    { "name": "Grilled chicken", "text": "Mixed leaves, goat’s cheese, avocado and cherry tomatoes" }
+  ] },
+  { "id": "desserts", "title": "Desserts", "colour": "#ed6083", "items": [
+    { "name": "Tiramisù della casa" },
+    { "name": "Cannolo siciliano" }
+  ] }
+]
