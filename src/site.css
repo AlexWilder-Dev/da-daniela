@@ -30,10 +30,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* top line */
 .bar { position: fixed; z-index: 5; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pad); pointer-events: none }
-.bar::before { opacity: 0; transition: opacity .4s; content: ''; position: absolute; inset: 0 0 -46px; background: linear-gradient(#0b0604d9, #0b060400); z-index: -1 }
+.bar::before { content: ''; position: absolute; inset: 0 0 -46px; background: linear-gradient(#0b0604eb, #0b0604cc 42%, #0b060400); z-index: -1 }
+@media (max-aspect-ratio: 4/5) { .bar:not(.past)::before { bottom: 0 } }   /* clear of the opening hours */
 .bar a { pointer-events: auto; text-decoration: none; padding: 9px 0; font-weight: 700; font-size: 1.0625rem }
 .bar a:hover { color: var(--flame) }
-.past::before { opacity: 1 }
 .brand { font: 400 1.5rem/1 Yeseva, serif !important; transition: opacity .4s }
 .js .bar:not(.past) .brand { opacity: 0; pointer-events: none }
 .bar nav { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px) }
