@@ -1,14 +1,14 @@
 [
-  { "id": "pizza", "title": "Pizza", "colour": "#958fc8", "items": [
+  { "id": "pizza", "title": "Pizza", "items": [
     { "name": "Da Daniela", "text": "Tomato, mozzarella and spicy Calabrian salami" },
-    { "name": "La Calabria", "text": "Tomato, nduja and caciocavallo" },
+    { "name": "La Calabria", "text": "Tomato, nduja and caciocavallo", "price": "£13.95", "front": true },
     { "name": "Tropea", "text": "Mozzarella, gorgonzola and Tropea onion" },
     { "name": "Friarielli", "text": "Wild broccoli, mozzarella and sausage" },
     { "name": "Mamma Mia", "text": "Tomato, mozzarella, nduja and friarielli" },
     { "name": "Maradona", "text": "Tomato, burrata, a little mozzarella and homemade pesto" },
     { "name": "Rossi 46", "text": "Tomato, buffalo mozzarella and wild rocket" },
     { "name": "Lorenzo 10", "text": "Tomato, mozzarella, chicken, red onion and blue cheese" },
-    { "name": "Tartufo", "text": "Tomato, mozzarella, asparagus, egg and fresh truffle" },
+    { "name": "Tartufo", "text": "Tomato, mozzarella, asparagus, egg and fresh truffle", "price": "£15.95", "front": true },
     { "name": "Zola", "text": "Mozzarella, gorgonzola, pear and walnuts" },
     { "name": "Mortadella", "text": "Mozzarella, mortadella and pistachio" },
     { "name": "Valtellina", "text": "Tomato, mozzarella, bresaola, rocket and shaved parmesan" },
@@ -18,17 +18,17 @@
     { "name": "Quattro formaggi", "text": "Mozzarella, gorgonzola, smoked mozzarella and more" },
     { "name": "Vegetariana", "text": "Tomato, mozzarella and grilled vegetables" },
     { "name": "Napoli", "text": "Tomato, mozzarella, oregano, garlic, capers, anchovies and olives" },
-    { "name": "Margherita", "text": "Tomato, mozzarella and basil" },
+    { "name": "Margherita", "text": "Tomato, mozzarella and basil", "price": "£9.95", "front": true },
     { "name": "Marinara", "text": "Tomato, garlic and basil" },
     { "name": "Calzone classic", "text": "Prosciutto, mozzarella and tomato" },
     { "name": "Calzone special", "text": "Tomato, nduja, mozzarella, spicy salami and gorgonzola" }
   ] },
-  { "id": "starters", "title": "Starters", "colour": "#fff991", "items": [
-    { "name": "Focaccia Vale", "text": "Crudo, bufala, pomodorini" },
+  { "id": "starters", "title": "Starters", "items": [
+    { "name": "Focaccia Vale", "text": "Crudo, bufala, pomodorini", "price": "£12.95", "front": true },
     { "name": "Focaccia Ciccio", "text": "Bufala, pomodorini and bresaola" },
     { "name": "Garlic focaccia", "text": "Garlic, olive oil and parsley" },
-    { "name": "Fritto all’italiana", "text": "Potato croquettes and arancini" },
-    { "name": "Burrata e melanzane", "text": "Burrata with sautéed aubergine and tomato sauce" },
+    { "name": "Fritto all’italiana", "text": "Potato croquettes and arancini", "price": "£7.95", "front": true },
+    { "name": "Burrata e melanzane", "text": "Burrata with sautéed aubergine and tomato sauce", "price": "£10.95", "front": true },
     { "name": "Bruschetta Daniela", "text": "Garlic, olive oil, tomato and oregano" },
     { "name": "Lamb meatballs", "text": "In tomato sauce, with bread" },
     { "name": "Bresaola punta d’anca", "text": "Dry-cured beef on rocket with shaved parmesan, lemon and black pepper" },
@@ -37,12 +37,12 @@
     { "name": "Marinated olives" },
     { "name": "Garlic bread" }
   ] },
-  { "id": "pasta", "title": "Oven & pasta", "colour": "#d7f1d9", "items": [
-    { "name": "Beef lasagna" },
+  { "id": "pasta", "title": "Oven & pasta", "items": [
+    { "name": "Beef lasagna", "price": "£11.95", "front": true },
     { "name": "Risotto of the season" },
-    { "name": "Linguine alle vongole", "text": "Clams, chilli, garlic, cherry tomatoes and basil" },
-    { "name": "Spaghetti carbonara", "text": "Bacon, egg, onion, parmesan and pecorino" },
-    { "name": "Penne nduja", "text": "Tomato, nduja, garlic, onion, basil and parmesan" },
+    { "name": "Linguine alle vongole", "text": "Clams, chilli, garlic, cherry tomatoes and basil", "price": "£13.95", "front": true },
+    { "name": "Spaghetti carbonara", "text": "Bacon, egg, onion, parmesan and pecorino", "price": "£10.95", "front": true },
+    { "name": "Penne nduja", "text": "Tomato, nduja, garlic, onion, basil and parmesan", "price": "£11.50", "front": true },
     { "name": "Penne al pomodoro", "text": "Tomato, garlic, onion, basil and parmesan" },
     { "name": "Linguine with sardines", "text": "Tomato, garlic and a touch of chilli" },
     { "name": "Spaghetti bolognese" },
@@ -52,19 +52,19 @@
     { "name": "Linguine with artichokes" },
     { "name": "Spaghetti with prawns" }
   ] },
-  { "id": "mains", "title": "Mains", "colour": "#fddef0", "items": [
-    { "name": "Parmigiana di melanzane", "text": "Baked aubergine, mozzarella and tomato, with toasted bread" },
+  { "id": "mains", "title": "Mains", "items": [
+    { "name": "Parmigiana di melanzane", "text": "Baked aubergine, mozzarella and tomato, with toasted bread", "price": "£12.95", "front": true },
     { "name": "Merluzzo al sugo", "text": "Cod in rich tomato sauce with black olives, capers and chilli" },
     { "name": "Chicken escalope", "text": "Or grilled, with steamed vegetables and side salad" }
   ] },
-  { "id": "salads", "title": "Salads", "colour": "#bdeafb", "items": [
+  { "id": "salads", "title": "Salads", "items": [
     { "name": "Italia", "text": "Avocado, buffalo mozzarella, basil and tomato" },
     { "name": "Pere & noci", "text": "Pear, walnut, goat’s cheese, cherry tomatoes and mixed leaves" },
     { "name": "Cipolla di Tropea", "text": "Tropea onion, tomato, balsamic and olive oil" },
     { "name": "Verde", "text": "Butter lettuce, avocado and vinaigrette" },
     { "name": "Grilled chicken", "text": "Mixed leaves, goat’s cheese, avocado and cherry tomatoes" }
   ] },
-  { "id": "desserts", "title": "Desserts", "colour": "#ed6083", "items": [
+  { "id": "desserts", "title": "Desserts", "items": [
     { "name": "Tiramisù della casa" },
     { "name": "Cannolo siciliano" }
   ] }

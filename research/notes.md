@@ -7,7 +7,7 @@ Everything here was checked on 31 December 2026. "Confirmed" means the restauran
 - **49 Shirland Road, Maida Vale, London W9 2JD.** Confirmed: their contact page and the food hygiene register (business 1854638, rated 4 on 20 November 2025).
 - **020 7289 0008**, info@dadaniela.co.uk, [@dadaniela_restaurant](https://www.instagram.com/dadaniela_restaurant/). Confirmed: contact page, Instagram.
 - A family-run pizzeria and Italian restaurant. Their words, from the [W9 Maida Vale listing](https://w9maidavale.com/businesses/da-daniela/): "Family run local Pizzeria and Italian restaurant right in the heart of Maida Vale." From their own About page: "great Italian food in a homely environment".
-- One room: a dark ceiling with bright pink blossom across it and down the wall, a bicycle hung over the pass, a domed pizza oven behind a counter faced in old pressed-tin panels, brick, vintage posters, a string of chillies, enamel lamps, wooden tables and unmatched chairs.
+- One room, low-lit in the evening: candles in coloured glass, a dark ceiling with blossom across it and down the wall, a bicycle hung over the pass, a domed pizza oven behind a counter faced in old pressed-tin panels, brick, vintage posters, a string of chillies, enamel lamps, wooden tables and unmatched chairs.
 - **Bring your own.** Their Instagram says BYOB. Corkage £4.95 on the 2019 printed menu and in later Google reviews; one review says £2.50. They sell wine too (a customer quote on their site mentions it).
 - Takeaway: "Can't join us, have a takeaway" on the About page.
 
@@ -30,16 +30,15 @@ Everything here was checked on 31 December 2026. "Confirmed" means the restauran
 | On the page | Source | Confirmed? |
 | --- | --- | --- |
 | Address, phone, email | Contact page | Yes |
-| Hours | Contact page. OpenTable and others say 12 to 11 daily | Yes, but see the clash above |
+| Hours | Contact page. Google also has them closing at 11pm on a Friday | Yes, but see the clash above |
 | New Year hours | Not published, so the page says to ring | Unknown |
 | Dish names | Current delivery listings, read through search results | Ask |
 | Dish descriptions | Their printed menu of May 2019 (`sources/printed-menu-2019.pdf`), and delivery listings for newer pizzas | Ask |
-| Prices | **None shown.** The only full list is from 2019, and delivery prices disagree (a Margherita is £9.95 on one app, £16.25 on another) | Needed |
+| The 11 prices on the front of the menu | Uber Eats, read through search results, undated | **Ask** |
+| Dishes under "See everything else" | No prices shown: the only full list is from 2019, and delivery apps disagree (a Margherita is £9.95 on one, £16.25 on another) | Needed |
 | Corkage £4.95 | 2019 menu and later reviews | Ask |
-| Booking link | Their OpenTable listing | Ask whether they still use it |
-| 47 is a café, 51 an estate agent | OpenStreetMap | Worth a look |
-| Real Drinks, 4 Formosa Street, and its hours | CAMRA and OpenStreetMap agree | Ask the owners if they are happy to name a shop |
-| Streets and walking routes | OpenStreetMap: 186 m to the shop, 389 m on to the table, 458 m direct | Measured |
+| Booking link | Their OpenTable listing, which is also the booking link on their Google profile | Ask whether they still use it |
+| Six minutes from Warwick Avenue | OpenStreetMap: 458 m on foot | Measured |
 
 Not reachable: Deliveroo, Uber Eats, Just Eat, Tripadvisor, Yelp and OpenTable refused automated visits, so anything from them came through search results.
 
@@ -47,18 +46,20 @@ Left out: "Madonna and Kylie Minogue" as past customers (delivery-app copy, noth
 
 ## Photographs
 
-- `photos/room-w9maidavale.jpg`: the dining room, from their W9 Maida Vale listing. *First screen, link preview, and the source of the blossom.*
+- `photos/room-w9maidavale.jpg`: the dining room, from their W9 Maida Vale listing. *First screen and link preview.*
 
 Their own [gallery](https://dadaniela.co.uk/gallery/) and About pages hold 27 more, uploaded in June 2021. The site blocks automated downloads, so none have been seen or used. Ask the restaurant for the originals, or save them from the page by hand into `photos/`.
 
 ## Design reasoning
 
-- **The blossom is the building.** It is the first thing anyone sees in the room, so it does on the page what it does there: hangs from the top edge and grows out over everything. It is cut from their photograph and laid back exactly over it, so it runs out of the frame. Nothing is drawn.
-- **Colour.** White, from the sheet their menu is printed on. Near-black `#221d1b` from the ceiling. Pink from the petals, darkened to `#b3126e` where it carries text. Cream `#ebe4c6` from the tin tiles.
-- **Type.** Rozha One, a fat poster face, for the old posters on the brick. Lato for reading, because their printed menu is set in it. They have no logo online, only their name typed out, so the name is set in Rozha.
-- **The menu is their menu.** The coloured bars are sampled from the printed one: violet for pizza, yellow for starters, green for pasta.
-- **Bring a bottle.** The one interactive piece comes from the one thing that sets them apart. Pick a day and a time, and it works back through the real walk: when to leave Warwick Avenue, whether the bottle shop is open, when you sit down. If the shop is shut it takes you the direct way.
-- **First screen on a phone:** open now and until when, the address, and Menu, Ring and Book under the thumb.
+- **The room in the evening.** That is when people come and what the place feels like, so the page is dark and warm and the photograph fills the first screen. The photo was taken in daylight with the colour pushed up. It is graded darker and warmer, with the blossom brought down to a dusky pink; nothing is added, removed or cut out.
+- **Colour.** Dark wood `#15100d`, candlelight `#f3e3c9`, and the red of the poster frame on the brick `#b3291c` for the buttons. The pink belongs to the blossom and appears nowhere else.
+- **Type.** Bodoni, the Italian classic, in italic for the name and headings, like lettering on a trattoria window. Lato for reading, because their printed menu is set in it. They have no logo online, only their name typed out.
+- **The menu is the one sheet of paper on the table.** Eleven dishes with prices first, pizza leading. Everything else opens underneath.
+- **Short on purpose.** The name, the food, one customer, the door. Nothing on the page sends anyone anywhere but here.
+- **First screen on a phone:** the room, open until when, the address, bring your own wine, and Book.
+
+An earlier version was white and hot pink with the blossom cut out and a map to a nearby bottle shop. It was dropped: wrong mood, too little food, and it advertised someone else.
 
 ## What the owners most want from this
 

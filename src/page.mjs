@@ -25,15 +25,9 @@ const grouped = (hours) => {
   return out
 }
 
-const dish = (d) => `<li><b>${esc(d.name)}</b>${d.price ? `<span class="price">${esc(d.price)}</span>` : ''}${d.text ? `<span>${esc(d.text)}</span>` : ''}</li>`
+const dish = (d) => `<li><h4>${esc(d.name)}</h4>${d.price ? `<span class="price">${esc(d.price)}</span>` : ''}${d.text ? `<p>${esc(d.text)}</p>` : ''}</li>`
 
-const section = (s) => `
-      <section class="course" id="${s.id}" style="--hue:${s.colour}">
-        <h3>${esc(s.title)}</h3>
-        <ul>
-          ${s.items.map(dish).join('\n          ')}
-        </ul>
-      </section>`
+const course = (s, items) => `<section><h3>${esc(s.title)}</h3><ul>${items.map(dish).join('')}</ul></section>`
 
 const picture = (name, widths, sizes, w, h, alt, extra = '') => {
   const set = (ext) => widths.map((x) => `img/${name}-${x}.${ext} ${x}w`).join(', ')
@@ -44,11 +38,10 @@ export const page = ({ site, menu, map, url, demo, ping, v }) => {
   const a = site.address
   const title = 'Da Daniela | Italian restaurant and pizzeria, Maida Vale'
   const description = `Family-run pizzeria and Italian restaurant at ${a.street}, ${a.area}, London ${a.postcode}. Bring your own wine, corkage ${site.corkage}. Open every day from noon.`
-  const ogDescription = `Pizza, pasta and a ceiling full of blossom at ${a.street}, ${a.area}. Bring your own wine. Open every day from noon.`
-  const ogAlt = 'Da Daniela’s dining room: pink blossom over the ceiling and wall, a bicycle above the pizza oven, and wooden tables set for lunch.'
-  const col = (ids) => `<div class="col">${ids.map((id) => section(menu.find((s) => s.id === id))).join('')}\n    </div>`
-  const pct = ([x, y]) => `--x:${((x + 215) / 430 * 100).toFixed(2)}%;--y:${((y + 135) / 250 * 100).toFixed(2)}%`
-  const p = map.points
+  const ogDescription = `Pizza, pasta and your own bottle of wine, under the blossom at ${a.street}, ${a.area}. Open every day from noon.`
+  const ogAlt = 'Da Daniela’s dining room in low light: blossom over the ceiling and wall, a bicycle above the pizza oven, and wooden tables laid with glasses.'
+  const front = (id) => menu.find((s) => s.id === id)
+  const first = (id) => course(front(id), front(id).items.filter((d) => d.front))
 
   const ld = {
     '@context': 'https://schema.org',
@@ -72,7 +65,7 @@ export const page = ({ site, menu, map, url, demo, ping, v }) => {
   }
 
   const data = {
-    hours: site.hours, unconfirmed: site.unconfirmedDates, shop: site.bottleShop, walk: site.walk, phone: site.phone, book: site.book,
+    hours: site.hours, unconfirmed: site.unconfirmedDates,
   }
 
   return `<!DOCTYPE html>
@@ -96,11 +89,11 @@ ${demo ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" h
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(ogDescription)}">
 <meta name="twitter:image" content="${url}og.jpg">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#15100d">
 <link rel="icon" href="${url}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${url}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${url}apple-touch-icon.png">
-<link rel="preload" href="fonts/RozhaOne-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/BodoniModa-500i.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Lato-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css?${v.css}">
 <script>document.documentElement.classList.add('js')</script>
@@ -110,108 +103,55 @@ ${demo ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" h
 <a class="skip" href="#menu">Skip to the menu</a>
 
 <header class="hero" id="top">
-  <div class="stage">
-    <div class="photo">${picture('room', [480, 828], '(min-width: 700px) 730px, 120vw', 828, 1012, 'The dining room: pink blossom climbing the wall and covering the ceiling, a bicycle hung above the pizza oven, a counter faced in old pressed-tin panels, and wooden tables laid with glasses and napkins.', 'fetchpriority="high"')}</div>
-    <div class="bloom">${picture('blossom', [828, 1240], '(min-width: 700px) 730px, 120vw', 1240, 1061, '', 'fetchpriority="high"')}</div>
-  </div>
-  <h1>Da Daniela</h1>
-  <div class="first">
-    <p class="lead">Family-run pizzeria and Italian restaurant in the heart of Maida Vale.</p>
-    <dl>
-      <div><dt>Today</dt><dd data-status>Open from noon</dd></div>
-      <div><dt>Find us</dt><dd><a href="${site.maps}">${a.street}, ${a.postcode.replace(" ", "&nbsp;")}</a></dd></div>
-      <div><dt>Wine</dt><dd><a href="#bottle">Bring your own, ${site.corkage} corkage</a></dd></div>
-    </dl>
+  <div class="room">${picture('room', [828, 1656], '(min-width: 800px) 62vw, 118vw', 1656, 2024, 'The dining room in low light: blossom climbing the brick and over the ceiling, a bicycle hung above the kitchen, the pizza oven behind an old tiled counter, and wooden tables laid with green glasses.', 'fetchpriority="high"')}</div>
+  <nav aria-label="Main">
+    <a href="#menu">Menu</a>
+    <a href="#find">Find us</a>
+    <a href="tel:${site.phoneLink}">${site.phone}</a>
+  </nav>
+  <div class="hello">
+    <p class="status" data-status>Open every day from noon</p>
+    <h1>Da Daniela</h1>
+    <p class="lead">Family-run pizzeria and Italian restaurant at ${a.street.replace(' ', '&nbsp;')}, ${a.area}. Bring your own wine.</p>
+    <p class="act"><a class="solid" href="${site.book}">Book a table</a><a class="line" href="#menu">See the menu</a></p>
   </div>
 </header>
 
-<nav class="bar" aria-label="Main">
-  <a class="name" href="#top">Da Daniela</a>
-  <a href="#menu">Menu</a>
-  <a href="#bottle"><span class="wide">Bring a bottle</span><span class="slim">Wine</span></a>
-  <a href="#find">Find us</a>
-  <a class="ring" href="tel:${site.phoneLink}"><span class="wide">${site.phone}</span><span class="slim">Ring</span></a>
-  <a class="book" href="${site.book}"><span class="wide">Book a table</span><span class="slim">Book</span></a>
-</nav>
-
 <main>
-<section class="bottle" id="bottle" aria-labelledby="bottle-h">
-  <div class="words">
-    <h2 id="bottle-h">Bring a bottle</h2>
-    <p>Bring your own wine and it’s ${site.corkage} corkage. If you’re coming by Tube, ${site.bottleShop.name} on Formosa Street is on the walk from Warwick Avenue.</p>
-    <form class="when" data-when hidden>
-      <fieldset class="days"><legend>Which day?</legend><div data-days></div></fieldset>
-      <label for="time">Sit down at <output data-time for="time">7.30pm</output></label>
-      <input type="range" id="time" min="720" max="1320" step="15" value="1170">
-    </form>
-    <p class="plan" data-plan aria-live="polite">It’s three minutes from the station to the shop, and five from the shop to your table.</p>
-    <p class="go"><a class="solid" data-book href="${site.book}">Book a table</a> <a href="tel:${site.phoneLink}">or ring ${site.phone}</a></p>
-  </div>
-  <div class="map">
-    <div class="ground">
-      <svg viewBox="-215 -135 430 250" aria-hidden="true" focusable="false">
-        <path class="water" d="${map.water}"/>
-        <path class="small" d="${map.small}"/>
-        <path class="main" d="${map.main}"/>
-        <path class="route direct" d="${map.route.direct}" pathLength="1"/>
-        <path class="route via" d="${map.route.toShop}" pathLength="1"/>
-        <path class="route via second" d="${map.route.toTable}" pathLength="1"/>
-        <g class="stops"><circle cx="${p.station[0]}" cy="${p.station[1]}" r="5"/><circle class="shop" cx="${p.shop[0]}" cy="${p.shop[1]}" r="5"/><circle class="home" cx="${p.table[0]}" cy="${p.table[1]}" r="8"/></g>
-      </svg>
-      <ol>
-        <li class="st" style="${pct(p.station)}"><b>Warwick Avenue</b><span data-st>Bakerloo line</span></li>
-        <li class="sh" style="${pct(p.shop)}"><b>${site.bottleShop.name}</b><span data-sh>${site.bottleShop.street}</span></li>
-        <li class="dd" style="${pct(p.table)}"><b>Da Daniela</b><span data-dd>${a.street}</span></li>
-      </ol>
-      <p class="streets" aria-hidden="true">${map.streets.map((r) => `<span style="${pct(r.at)};--r:${r.turn}deg">${r.name}</span>`).join('')}</p>
-    </div>
-    <p class="credit">Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
-  </div>
-</section>
-
 <section class="menu" id="menu" aria-labelledby="menu-h">
-  <header>
-    <h2 id="menu-h">Menu</h2>
-    <p>Got an allergy? Tell us before you order, or ring ahead on <a href="tel:${site.phoneLink}">${site.phone}</a>.</p>
-  </header>
-  <nav class="tabs" aria-label="Menu sections">${menu.map((s) => `<a href="#${s.id}" style="--hue:${s.colour}">${esc(s.title)}</a>`).join('')}</nav>
   <div class="sheet">
-    ${col(['pizza'])}
-    ${col(['starters'])}
-    ${col(['pasta'])}
-    ${col(['mains', 'salads', 'desserts'])}
+    <header>
+      <h2 id="menu-h">Menu</h2>
+    </header>
+    <div class="front">
+      <div>${first('pizza')}${first('mains')}</div>
+      <div>${first('starters')}</div>
+      <div>${first('pasta')}</div>
+    </div>
+    <details>
+      <summary><span class="more">See everything else</span><span class="less">Close</span></summary>
+      <div class="rest">${menu.map((s) => [s, s.items.filter((d) => !d.front)]).filter(([, i]) => i.length).map(([s, i]) => course(s, i)).join('')}</div>
+    </details>
+    <p class="small"><b>Bring your own wine. Corkage is ${site.corkage}.</b> Got an allergy? Please tell us before you order.</p>
   </div>
 </section>
 
-<section class="room" aria-labelledby="room-h">
-  <div class="bloom" aria-hidden="true">${picture('blossom', [828, 1240], '(min-width: 900px) 66vw, 104vw', 1240, 1061, '', 'loading="lazy"')}</div>
-  <div class="words">
-    <h2 id="room-h">Look up</h2>
-    <p>The blossom covers the ceiling and comes right down the wall. There’s a bicycle hung over the pass, old posters on the brick and a string of chillies by the shelves. The pizza oven is behind the counter, in plain sight.</p>
-  </div>
-  <ul class="said">
-    <li><blockquote>The best pizza I had in town</blockquote><cite>Anastasia Stutz</cite></li>
-    <li><blockquote>Brilliant food cooked in true Italian style</blockquote><cite>Camilla Purkis White</cite></li>
-    <li><blockquote>Reasonable prices, interesting decor and intimate atmosphere</blockquote><cite>Tom Roche</cite></li>
-  </ul>
-</section>
+<figure class="said"><blockquote>Reasonable prices, interesting decor and intimate atmosphere.</blockquote><figcaption>Tom Roche</figcaption></figure>
 
 <section class="find" id="find" aria-labelledby="find-h">
-  <div class="door">
-    <h2 id="find-h"><span>49</span> Shirland Road</h2>
-    <p>${a.area}, ${a.city} ${a.postcode}. We’re between the café at 47 and the estate agent at 51. Some old listings say 52 or 59. It’s 49.</p>
-    <p class="go"><a class="solid" href="${site.maps}">Get directions</a> <a href="tel:${site.phoneLink}">${site.phone}</a> <a href="mailto:${site.email}">${site.email}</a> <a href="${site.instagram}">Instagram</a></p>
+  <div>
+    <h2 id="find-h">${a.street}</h2>
+    <p>${a.area}, ${a.city} ${a.postcode.replace(' ', '&nbsp;')}<br>Six minutes’ walk from Warwick Avenue</p>
+    <p class="act"><a class="solid" href="${site.book}">Book a table</a><a class="line" href="${site.maps}">Directions</a></p>
+    <p class="links"><a href="tel:${site.phoneLink}">${site.phone}</a><a href="mailto:${site.email}">${site.email}</a><a href="${site.instagram}">Instagram</a></p>
   </div>
-  <div class="facts">
-    <h3>Opening hours</h3>
+  <div>
     <table>
-      ${days.map(([k, n]) => `<tr data-day="${k}"><th scope="row">${n}</th><td>${upper(clock(site.hours[k][0]))} to ${clock(site.hours[k][1])}</td></tr>`).join('\n      ')}
+      <caption>Opening hours</caption>
+      ${grouped(site.hours).map((g) => `<tr data-days="${g.keys.join(' ')}"><th scope="row">${g.from === g.to ? g.from : `${g.from} to ${g.to}`}</th><td>${upper(clock(g.hours[0]))} to ${clock(g.hours[1])}</td></tr>`).join('\n      ')}
     </table>
-    <p class="note" data-exception hidden>Our New Year hours can differ. Ring before you set off.</p>
-    <h3>By Tube</h3>
-    <p>Warwick Avenue, on the Bakerloo line, is six minutes’ walk.</p>
-    <h3>Takeaway</h3>
-    <p>Can’t join us? Ring and order a takeaway.</p>
+    <p class="note" data-exception hidden>New Year hours can differ. Ring before you set off.</p>
+    <p>Staying in? Ring and order a takeaway.</p>
   </div>
 </section>
 </main>
@@ -220,6 +160,8 @@ ${demo ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" h
   <p>Da Daniela, ${a.street}, ${a.city} ${a.postcode}</p>
   <p>Site by AlexWilder-Dev</p>
 </footer>
+
+<nav class="thumb" aria-label="Quick links"><a href="#menu">Menu</a><a href="tel:${site.phoneLink}">Ring</a><a class="solid" href="${site.book}">Book a table</a></nav>
 
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script src="site.js?${v.js}" defer></script>

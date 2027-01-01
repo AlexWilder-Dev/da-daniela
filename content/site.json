@@ -5,7 +5,14 @@
   "email": "info@dadaniela.co.uk",
   "book": "https://www.opentable.co.uk/r/da-daniela-london",
   "instagram": "https://www.instagram.com/dadaniela_restaurant/",
-  "address": { "street": "49 Shirland Road", "area": "Maida Vale", "city": "London", "postcode": "W9 2JD", "lat": 51.5242086, "lng": -0.1885079 },
+  "address": {
+    "street": "49 Shirland Road",
+    "area": "Maida Vale",
+    "city": "London",
+    "postcode": "W9 2JD",
+    "lat": 51.5242086,
+    "lng": -0.1885079
+  },
   "maps": "https://www.google.com/maps/dir/?api=1&destination=Da+Daniela%2C+49+Shirland+Road%2C+London+W9+2JD",
   "corkage": "£4.95",
   "hours": {
@@ -17,19 +24,5 @@
     "sat": ["12:00", "23:00"],
     "sun": ["12:00", "22:30"]
   },
-  "unconfirmedDates": ["2026-12-31", "2027-01-01"],
-  "bottleShop": {
-    "name": "Real Drinks",
-    "street": "4 Formosa Street",
-    "hours": {
-      "mon": ["14:00", "21:00"],
-      "tue": ["12:00", "21:00"],
-      "wed": ["12:00", "22:00"],
-      "thu": ["12:00", "22:00"],
-      "fri": ["12:00", "23:00"],
-      "sat": ["12:00", "23:00"],
-      "sun": ["13:00", "20:00"]
-    }
-  },
-  "walk": { "stationToShop": 3, "choosing": 5, "shopToTable": 5 }
+  "unconfirmedDates": ["2026-12-31", "2027-01-01"]
 }
