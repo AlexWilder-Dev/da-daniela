@@ -341,10 +341,10 @@ def mortadella(P, n=6):
 
 def bresaola(P, n=8):
     def col(x, y, k, t, sd):
-        c = mix(lin('#5a0d12'), lin('#96222a'), ss(-0.4, 0.4, fbm(x * 4, y * 4, sd)))
-        return mix(mix(c, lin('#d98f88'), 0.45 * ss(0.42, 0.55, noise(x * 3, y * 12, sd + 1))), lin('#2d0709'), ss(0.88, 1, k))
+        c = mix(lin('#74141a'), lin('#a8303a'), ss(-0.5, 0.5, fbm(x * 1.6, y * 1.6, sd)))
+        return mix(mix(c, lin('#d98f88'), 0.4 * ss(0.4, 0.62, noise(x * 2, y * 8, sd + 1))), lin('#3a090c'), 0.85 * ss(0.9, 1, k))
     for x, y in P.spots(n, 0.95, 0.56):
-        P.slab(x, y, P.rng.uniform(0.36, 0.42), ring((0.08, 2, P.rng.uniform(0, 6)), (0.03, 3, 1)), 0.02, col, rough=0.33, sss=0.3, tilt=0.12, lift=0.04, bumpy=0.09, n=40)
+        P.slab(x, y, P.rng.uniform(0.36, 0.42), ring((0.08, 2, P.rng.uniform(0, 6)), (0.03, 3, 1)), 0.018, col, rough=0.36, sss=0.3, tilt=0.1, lift=0.02, bumpy=0.022, drape=0.95, n=40)
 
 
 def crumbs(P, n, size, cols, rmax=1.15, rough=0.5, amp=0.4, freq=2.0, squash=0.75, embed=0.3, stretch=(1, 1.35), gap=None, sss=0.1):
@@ -354,11 +354,20 @@ def crumbs(P, n, size, cols, rmax=1.15, rough=0.5, amp=0.4, freq=2.0, squash=0.7
         P.blob(x, y, P.rng.uniform(*size), lambda nx, ny, nz, d, sd: mix(mix(a, b, ss(-0.4, 0.5, fbm(nx * 3 + nz, ny * 3 - nz, sd + 3))), hi, 0.7 * ss(1.06, 1.3, d)), squash=squash, amp=amp, freq=freq, rough=rough, embed=embed, stretch=P.rng.uniform(*stretch), sss=sss)
 
 
-def sausage(P, n=24): crumbs(P, n, (0.085, 0.14), ('#6b3017', '#b5683a', '#c98a58'), gap=0.25, rough=0.42, amp=0.5, freq=2.4)
-def nduja(P, n=17): crumbs(P, n, (0.09, 0.15), ('#8f1403', '#d63a08', '#ee6a20'), gap=0.34, rough=0.2, amp=0.5, freq=2.2, squash=0.55, sss=0.2)
+def sausage(P, n=26): crumbs(P, n, (0.085, 0.135), ('#8a4526', '#c08058', '#7a3a1c'), gap=0.25, rough=0.42, amp=0.36, freq=1.9, squash=0.6, stretch=(1, 1.5))
+def nduja(P, n=17):
+    """Soft enough to spread: a smear with its own oil round it."""
+    oil = lambda x, y, k, t, sd: mix(lin('#d9480a'), lin('#b32a06'), k)
+    col = lambda x, y, k, t, sd: mix(mix(lin('#8a1503'), lin('#c93308'), ss(-0.35, 0.35, fbm(x * 5, y * 5, sd))), lin('#f08a3a'), 0.55 * ss(0.3, 0.5, noise(x * 9, y * 9, sd + 1)))
+    for x, y in P.spots(n, 1.12, 0.36):
+        f = ring((0.16, 2, P.rng.uniform(0, 6)), (0.1, 3, P.rng.uniform(0, 6)), (0.05, 5, 1)); z = P.rng.uniform(0.13, 0.19)
+        P.slab(x, y, z * 1.4, f, 0.008, oil, rough=0.1, drape=1, tilt=0, n=14)
+        P.slab(x, y, z, f, 0.06, col, rough=0.26, sss=0.18, drape=0.85, tilt=0.03, bumpy=0.045, n=40, m=90)
 def walnuts(P, n=15): crumbs(P, n, (0.1, 0.135), ('#6a3c1a', '#b98549', '#dcb47c'), gap=0.34, rough=0.55, amp=0.75, freq=3.4, squash=0.65, embed=0.2)
 def pistachio(P, n=150): crumbs(P, n, (0.018, 0.045), ('#6f8a2e', '#a9b85a', '#c9cf86'), rmax=1.2, rough=0.6, amp=0.5, embed=0.1)
-def chicken(P, n=14): crumbs(P, n, (0.13, 0.19), ('#c98e50', '#eccb98', '#f3dfbd'), gap=0.36, rough=0.45, amp=0.45, freq=1.5, squash=0.55, stretch=(1.2, 1.7), sss=0.3)
+def chicken(P, n=13):
+    col = lambda x, y, k, t, sd: mix(mix(lin('#f2dcb4'), lin('#dcae6c'), ss(-0.3, 0.4, fbm(x * 3, y * 9, sd))), lin('#8a4a1a'), 0.75 * ss(0.84, 1, k) + 0.5 * ss(0.25, 0.5, noise(x * 3, y * 3, sd + 1)))
+    for x, y in P.spots(n, 1.1, 0.4): P.slab(x, y, P.rng.uniform(0.2, 0.27), lambda t, a=P.rng.uniform(0.42, 0.6), b=P.rng.uniform(0, 6): (1 + 0.06 * np.cos(3 * t + b)) * a / np.sqrt((a * np.cos(t)) ** 2 + np.sin(t) ** 2), 0.085, col, rough=0.42, sss=0.25, tilt=0.12, drape=0.5, bumpy=0.02, n=34, m=90)
 
 
 def gorgonzola(P, n=13):
@@ -415,8 +424,8 @@ def parmesan(P, n=13):
 
 
 def garlic(P, n=18):
-    col = lambda x, y, k, t, sd: mix(lin('#f4e2b4'), lin('#b87830'), ss(0.72, 1, k) * 0.85)
-    for x, y in P.spots(n, 1.15, 0.2): P.slab(x, y, P.rng.uniform(0.06, 0.095), ring((0.22, 2, 0), (0.05, 3, 1)), 0.02, col, rough=0.35, sss=0.4, n=14, m=40)
+    col = lambda x, y, k, t, sd: mix(mix(lin('#f3dfa6'), lin('#dcae5c'), ss(-0.3, 0.3, fbm(x * 2, y * 2, sd))), lin('#8f4e16'), ss(0.5, 1, k) * 0.9)
+    for x, y in P.spots(n, 1.15, 0.2): P.slab(x, y, P.rng.uniform(0.055, 0.1), ring((0.2, 1, 0), (0.12, 2, 0), (0.05, 3, 1)), 0.01, col, rough=0.3, sss=0.3, n=18, m=50, drape=0.95, tilt=0.05)
 
 
 def oregano(P, n=260): crumbs(P, n, (0.008, 0.019), ('#2f3d14', '#5d6a2a'), rmax=1.24, rough=0.8, amp=0.5, embed=0, squash=0.4, stretch=(1.2, 2.4))

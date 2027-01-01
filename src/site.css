@@ -53,8 +53,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .status.open::before { content: ''; display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: #9bd06a; margin-right: .5em; vertical-align: .08em }
 
 /* 1. the table */
-.table { --px: .619; --py: .5; --ps: .787; --fx: .755; --fy: .5 } .end { --fx: .755; --fy: .5 }
-@media (max-aspect-ratio: 4/5) { .table { --px: .5; --py: .365; --ps: .538; --fx: .54; --fy: .58 } .end { --fx: .54; --fy: .58 } }
+.table { --px: .619; --py: .5; --ps: .79; --fx: .753; --fy: .505 } .end { --fx: .753; --fy: .515 }
+@media (max-aspect-ratio: 4/5) { .table { --px: .5; --py: .365; --ps: .54; --fx: .55; --fy: .57 } .end { --fx: .55; --fy: .575 } }
 .js .table { height: 400svh; position: relative }
 .js .table .stage { position: sticky; top: 0 }
 .table .mark { position: absolute; top: 138svh }
