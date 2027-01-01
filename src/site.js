@@ -142,8 +142,8 @@
       const away = clamp(up / .22); hello.style.opacity = 1 - away; hello.style.visibility = away === 1 ? 'hidden' : 'visible'; hello.style.transform = `translateY(${-60 * away}px)`; shot.style.setProperty('--veil', 1 - away)
       const near = clamp((up - .8) / .2); choose.style.opacity = near; choose.style.pointerEvents = near > .6 ? 'auto' : 'none'
       if (up < .97) { picked = false; pie(0, true) } else if (!picked && !still) pie(Math.min(5, Math.max(0, Math.floor((s - 1.35) / .3))))
-      if (s > 1) pour.load()
     }
+    if (s > 1) pour.load()   // outside the table's own block, so a jump past the pizzas still loads the wine
     bar.classList.toggle('past', s > .45)
     pour.draw(full); glass.style.opacity = pour.has ? 1 : 0
     if (up !== goal || full !== want) requestAnimationFrame(tick); else going = false
