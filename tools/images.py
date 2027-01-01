@@ -47,22 +47,25 @@ def scenes(src):
         if have(n):
             s, *r = n.split('-'); name = f'{s}-{r[1]}-{r[0]}' if len(r) == 2 else n
             save(Image.open(out(n)).convert('RGB'), name)
-    for kind in ('rise', 'pour'):
+    for kind in ('glide', 'pour'):
         for f in sorted(glob.glob(out(f'{kind}-*'))):
             save(Image.open(f).convert('RGB'), os.path.basename(f)[:-4], q=56, avif=None)
     # the pizzas were lit on their own: match them to the light on the table, using the one that appears in both
     fit = None
-    if have('rise-wide-25') and os.path.exists(os.path.join(src, 'final', 'margherita.png')):
-        scene = Image.open(out('rise-wide-25')).convert('RGB'); W, H = scene.size; side = round(H * 0.787)
+    if have('glide-wide-50') and os.path.exists(os.path.join(src, 'final', 'margherita.png')):
+        scene = Image.open(out('glide-wide-50')).convert('RGB'); W, H = scene.size; side = round(H * 0.79)
         x, y = round(W * 0.619 - side / 2), round(H * 0.5 - side / 2)
         a = np.asarray(scene.crop((x, y, x + side, y + side))).astype(float)
         p = np.asarray(Image.open(os.path.join(src, 'final', 'margherita.png')).resize((side, side), Image.LANCZOS)).astype(float)
-        m = p[..., 3] > 250; fit = [np.polyfit(np.percentile(p[..., c][m], [5, 25, 50, 75, 95]), np.percentile(a[..., c][m], [5, 25, 50, 75, 95]), 1) for c in range(3)]
-        print('light match', [tuple(np.round(f, 2)) for f in fit])
+        m = p[..., 3] > 250; lum = lambda q: q[..., :3] @ np.array([0.3, 0.59, 0.11]); k = np.linspace(1, 99, 25)
+        fit = (np.percentile(lum(p)[m], k), np.percentile(lum(a)[m], k))
     for f in sorted(glob.glob(os.path.join(src, 'final', '*.png'))):
         p = np.asarray(Image.open(f)).astype(float).copy()
-        if fit:
-            for c in range(3): p[..., c] = np.where(p[..., 3] > 0, fit[c][0] * p[..., c] + max(fit[c][1], 0), 0)
+        if fit:   # as bright as it would be on the table, and warmer; whites are left alone so the cheese stays cheese
+            w = np.array([0.3, 0.59, 0.11]); l = np.maximum(p[..., :3] @ w, 1); gain = np.clip(np.interp(l, *fit) / l, 0.3, 1.6)
+            c = p[..., :3] * (0.35 + 0.65 * gain)[..., None]; L = (c @ w)[..., None]
+            chroma = (c.max(-1) - c.min(-1)) / np.maximum(c.max(-1), 1)
+            p[..., :3] = (L + (c - L) * (1 + 0.45 * np.clip((chroma - 0.18) / 0.3, 0, 1))[..., None]) * np.array([1.07, 0.95, 0.74])
         n = p.shape[0]; yy, xx = np.mgrid[0:n, 0:n]; r = np.hypot(xx - n / 2, yy - n / 2) / (n / 2)
         p[..., 3] *= 1 - np.clip((r - 0.915) / 0.075, 0, 1) ** 2 * (3 - 2 * np.clip((r - 0.915) / 0.075, 0, 1))   # the shadow fades out before the picture ends
         im = Image.fromarray(np.clip(p, 0, 255).astype(np.uint8), 'RGBA').resize((840, 840), Image.LANCZOS)

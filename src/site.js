@@ -47,11 +47,11 @@
   const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))
 
   // A run of frames, drawn by how far the page has scrolled. Rough first, then the gaps.
-  const reel = (canvas, name, n) => {
+  const reel = (canvas, name, n, moving) => {
     const ctx = canvas.getContext('2d'); let frames = [], at = -1, from = '', asked = false
     const load = () => {
       asked = true; from = side(); frames = new Array(n); const mine = frames, order = []
-      for (let step = 16; step >= 1; step /= 2) for (let i = 0; i < n; i += step) if (!order.includes(i)) order.push(i)
+      for (let step = 32; step >= 1; step /= 2) for (let i = 0; i < n; i += step) if (!order.includes(i)) order.push(i)
       if (!order.includes(n - 1)) order.push(n - 1)
       order.sort((a, b) => (a === n - 1 ? -1 : 0) - (b === n - 1 ? -1 : 0))
       const next = () => {
@@ -64,11 +64,12 @@
     const near = (i, d) => { while (i >= 0 && i < n && !frames[i]) i += d; return frames[i] ? i : -1 }
     const draw = (p) => {
       if (p < 0 || Math.abs(p - at) < 1e-4) return; at = p
-      const x = p * (n - 1), a = near(Math.floor(x), -1), b = near(Math.ceil(x), 1), one = a < 0 ? b : a
+      // a moving camera shows the nearest frame; a still one can fade between two
+      const x = moving ? Math.round(p * (n - 1)) : p * (n - 1), a = near(Math.floor(x), -1), b = near(Math.ceil(x), 1), one = a < 0 || (moving && b >= 0 && b - x < x - a) ? b : a
       if (one < 0) return
       if (canvas.width !== frames[one].naturalWidth) { canvas.width = frames[one].naturalWidth; canvas.height = frames[one].naturalHeight }
       ctx.globalAlpha = 1; ctx.drawImage(frames[one], 0, 0)
-      if (a >= 0 && b > a) { ctx.globalAlpha = (x - a) / (b - a); ctx.drawImage(frames[b], 0, 0) }
+      if (!moving && a >= 0 && b > a) { ctx.globalAlpha = (x - a) / (b - a); ctx.drawImage(frames[b], 0, 0) }
       canvas.dataset.on = 1
     }
     return { load: () => { if (!asked || from !== side()) load() }, draw, get has() { return canvas.dataset.on } }
@@ -78,7 +79,7 @@
   const table = $('.table'), stage = $('.stage', table), shot = $('.shot', table), both = $('.both', shot)
   const unlit = scene('hero-room', 'unlit'), candle = scene('hero-candle', 'candle')
   both.before(unlit, candle)
-  const rise = reel($('.rise'), 'rise', 26), pour = reel($('.pour'), 'pour', 18)
+  const rise = reel($('.rise'), 'glide', 51, true), pour = reel($('.pour'), 'pour', 18)
   Promise.race([Promise.all([ready(both), ready(candle), document.fonts.load('1em Yeseva')]), wait(2600)]).then(() => {
     stage.classList.add('awake'); shot.classList.add('lit')
     setTimeout(() => { shot.classList.add('burning'); shot.classList.remove('lit') }, still ? 0 : 3100)
@@ -89,7 +90,7 @@
   /* ---- the pizzas ---- */
   const above = $('.above'), names = $$('.names button'), which = $('.which'), what = $('.what')
   let shown = -1, picked = false, laid = false
-  const top = () => { if (!laid) { laid = true; above.append(scene('top', 'plate')) } }
+  const top = () => { if (!laid) { laid = true; above.prepend(scene('top', 'plate')) } }
   const src = (i) => `img/pizza-${data.pizzas[i].id}.webp`
   const fetchPie = (i) => { const im = new Image(); im.src = src(i); return im }
   const pie = (i, quiet) => {
@@ -109,6 +110,14 @@
     })
     for (const k of [i + 1, i + 2]) if (k < data.pizzas.length) fetchPie(k)
   }
+  // room for the longest name and ingredients, so nothing jumps as they change
+  const box = $('.now')
+  const fit = () => {
+    const keep = [which.innerHTML, what.textContent]; let tall = 0; box.style.height = 'auto'
+    data.pizzas.forEach((p) => { which.innerHTML = `${p.name}<span>${p.price}</span>`; what.textContent = p.text; tall = Math.max(tall, box.offsetHeight) })
+    which.innerHTML = keep[0]; what.textContent = keep[1]; box.style.height = Math.ceil(tall + 20) + 'px'
+  }
+  document.fonts.ready.then(fit); addEventListener('resize', fit)
   const pick = (i) => { picked = true; $('.now').setAttribute('aria-hidden', 'false'); $('.now').setAttribute('aria-live', 'polite'); pie((i + data.pizzas.length) % data.pizzas.length) }
   names.forEach((b, i) => b.addEventListener('click', () => pick(i)))
   let sx = 0, sy = 0, down = false
