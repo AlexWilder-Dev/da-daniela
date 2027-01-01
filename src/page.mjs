@@ -119,6 +119,7 @@ ${demo ? '<meta name="robots" content="noindex">\n' : ''}<meta name="theme-color
       <i class="glow" aria-hidden="true"></i>
       <canvas class="rise" aria-hidden="true"></canvas>
       <div class="above" aria-hidden="true"></div>
+      <i class="veil" aria-hidden="true"></i>
     </div>
     <div class="hello">
       <p class="status" data-status>Open every day from noon</p>

@@ -49,7 +49,8 @@ def scenes(src):
             save(Image.open(out(n)).convert('RGB'), name)
     for kind in ('glide', 'pour'):
         for f in sorted(glob.glob(out(f'{kind}-*'))):
-            save(Image.open(f).convert('RGB'), os.path.basename(f)[:-4], q=56, avif=None)
+            if kind == 'glide' and int(f[-6:-4]) % 2: continue   # the page works out the views in between
+            save(Image.open(f).convert('RGB'), os.path.basename(f)[:-4], q=66, avif=None)
     # the pizzas were lit on their own: match them to the light on the table, using the one that appears in both
     fit = None
     if have('glide-wide-50') and os.path.exists(os.path.join(src, 'final', 'margherita.png')):

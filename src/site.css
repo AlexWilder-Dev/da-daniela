@@ -44,6 +44,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* a pinned scene: the picture always covers the stage, and everything in it is placed in per cent of the picture */
 .stage { --h: max(100svh, 100vw / var(--r)); position: relative; height: 100vh; height: 100svh; overflow: hidden; background: var(--night) }
 .shot { position: absolute; height: var(--h); width: calc(var(--h) * var(--r)); left: calc((100vw - var(--h) * var(--r)) / 2); top: calc((100svh - var(--h)) * var(--f, .7)) }
+.table .shot { will-change: transform } .rise, .above, .hello, .pick, .both { will-change: opacity }
 .shot > *, .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .btn { display: inline-block; padding: .74em 1.35em; background: var(--flame); color: #2a0f04; font-weight: 700; text-decoration: none; line-height: 1.1; transition: background .2s, color .2s }
 .btn:hover { background: var(--linen) }
@@ -73,11 +74,13 @@ h1 { font-size: clamp(4rem, 9vw, 11.5rem); margin: .12em 0 .2em -.03em; white-sp
 /* the candle: the unlit picture sits beneath, so dimming the top one is the light itself moving */
 .js .both { opacity: 0 }
 .js .candle, .js .unlit { opacity: 0 } .js .burning .unlit { opacity: 1 }
+.js .rising > .both, .js .rising > .unlit, .js .rising > .glow { visibility: hidden; animation-play-state: paused }
+.js .unseen .both, .js .unseen .glow { animation-play-state: paused }
 .js .lit .candle { opacity: 1; transition: opacity .9s cubic-bezier(.2, .9, .3, 1) }
 .js .lit .both { opacity: 1; transition: opacity 2s ease 1s }
 .js .burning .candle { opacity: 0; transition: none }
 .js .burning .both { opacity: 1; transition: none; animation: flicker 4.3s linear infinite }
-.glow { border-radius: 50%; mix-blend-mode: screen; background: radial-gradient(#ff9a3c80, #ff7a1a26 38%, #ff7a1a00 68%); opacity: 0; pointer-events: none; inset: auto !important; left: calc(var(--fx) * 100%) !important; top: calc(var(--fy) * 100%) !important; width: calc(var(--h) * .5) !important; height: calc(var(--h) * .5) !important; translate: -50% -50% }
+.glow { border-radius: 50%; background: radial-gradient(#ff9a3c66, #ff7a1a1f 38%, #ff7a1a00 68%); will-change: opacity, scale; opacity: 0; pointer-events: none; inset: auto !important; left: calc(var(--fx) * 100%) !important; top: calc(var(--fy) * 100%) !important; width: calc(var(--h) * .5) !important; height: calc(var(--h) * .5) !important; translate: -50% -50% }
 .lit .glow { opacity: .7; transition: opacity 1s } .burning .glow { animation: glow 4.3s linear infinite; transition: none }
 @keyframes flicker { 0%, 100% { opacity: 1 } 7% { opacity: .95 } 11% { opacity: .99 } 19% { opacity: .9 } 23% { opacity: .97 } 38% { opacity: 1 } 44% { opacity: .93 } 48% { opacity: .98 } 61% { opacity: .96 } 66% { opacity: .87 } 70% { opacity: .96 } 84% { opacity: 1 } 90% { opacity: .94 } }
 @keyframes glow { 0%, 100% { opacity: .75; scale: 1 } 7% { opacity: .62 } 11% { opacity: .74 } 19% { opacity: .5; scale: .95 } 23% { opacity: .68 } 38% { opacity: .78; scale: 1.03 } 44% { opacity: .56 } 48% { opacity: .72 } 61% { opacity: .64 } 66% { opacity: .42; scale: .93 } 70% { opacity: .66 } 84% { opacity: .78; scale: 1 } 90% { opacity: .58 } }
@@ -151,7 +154,7 @@ h1 { font-size: clamp(4rem, 9vw, 11.5rem); margin: .12em 0 .2em -.03em; white-sp
 .links { display: flex; flex-wrap: wrap; gap: 4px 1.4em } .links a { padding: 6px 0 } .links a:hover { color: var(--flame) }
 .blow { position: absolute; z-index: 2; padding: 11px 18px; font-weight: 700; background: #0b0604c7; box-shadow: inset 0 0 0 1.5px var(--flame); transition: background .2s, color .2s }
 .blow:hover { background: var(--flame); color: #2a0f04 }
-.smoke { inset: auto !important; width: calc(var(--h) * .3) !important; height: calc(var(--h) * .5) !important; left: calc(var(--fx) * 100%) !important; top: calc(var(--fy) * 100%) !important; translate: -50% -92%; mix-blend-mode: screen; pointer-events: none }
+.smoke { inset: auto !important; width: calc(var(--h) * .3) !important; height: calc(var(--h) * .5) !important; left: calc(var(--fx) * 100%) !important; top: calc(var(--fy) * 100%) !important; translate: -50% -92%; mix-blend-mode: screen; pointer-events: none; display: none } .out .smoke { display: block }
 .end .both { transition: opacity .35s } .js .end .burning .both { transition: none }
 .js .end.out .shot .both { animation: none; opacity: 0; transition: opacity .28s } .end.out .glow { animation: none !important; opacity: 0 !important; transition: opacity .2s }
 .js .end.out .unlit { filter: brightness(.34); transition: filter 2.6s ease .9s } .end .unlit { transition: filter .8s }
@@ -164,13 +167,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6p
   .end .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0604e0, #0b0604a6 32%, #0b060400 54%) }
   .blow { right: var(--pad); bottom: 26px }
   .wine .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0604e0, #0b0604b8 34%, #0b060400 60%) }
-  .table .shot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0604a6, #0b060459 30%, #0b060400 48%); pointer-events: none }
+  .veil { background: linear-gradient(90deg, #0b0604a6, #0b060459 30%, #0b060400 48%) }
 }
 @media (max-aspect-ratio: 4/5) {
   .hello { top: 76px; bottom: auto; right: var(--pad); max-width: none }
   h1 { font-size: min(17.2vw, 8.5rem); margin: .1em 0 .18em -.03em }
   .lead { max-width: 19em; margin-bottom: 1em }
-  .table .shot::after { content: ''; position: absolute; inset: 0 0 42%; background: linear-gradient(#0b0604d1, #0b0604a8 50%, #0b060400); pointer-events: none; opacity: var(--veil, 1) }
+  .veil { inset: 0 0 42% !important; height: auto !important; background: linear-gradient(#0b0604d1, #0b0604a8 50%, #0b060400) }
   .above::after { display: none }
   .pick { left: 0; right: 0; top: auto; bottom: max(12px, env(safe-area-inset-bottom)); translate: none; width: auto; margin: 0; padding-top: 60px; background: linear-gradient(#0b060400, #0b0604e6 32%) }
   .pick h2 { display: none }

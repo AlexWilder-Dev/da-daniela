@@ -49,3 +49,7 @@ Pushing to `main` builds and publishes through GitHub Actions. To hear when the 
 Fonts under the SIL Open Font License, in `public/fonts`.
 
 Site by AlexWilder-Dev
+
+## How the moving scenes stay smooth
+
+The rising camera is 26 pictures, not a video. `src/site.js` hands them to the graphics chip before they are needed and works out every view in between from where the camera stood (the same sums as `camera()` in `tools/3d/table.py`, so change both together). Nothing is unpacked, measured or laid out while the page scrolls. Without WebGL it shows the nearest picture instead.
