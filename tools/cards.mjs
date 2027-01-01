@@ -1,38 +1,34 @@
-// Draws og.jpg and the icons from the same photo, blossom and lettering as the page.
-//
-//     node build.mjs && node tools/cards.mjs      needs Playwright
-
+// The link preview and the icons, drawn with the site's own picture and lettering.
+// node tools/cards.mjs <hero-wide-both.png>      needs Playwright
 import { createRequire } from 'node:module'
 import { readFileSync, statSync, writeFileSync } from 'node:fs'
 const { chromium } = createRequire(import.meta.url)('playwright')
 
-const root = new URL('../public/', import.meta.url)
-const uri = (f, type) => `data:${type};base64,${readFileSync(new URL(f, root)).toString('base64')}`
-const font = `@font-face { font-family: Bodoni; font-style: italic; src: url(${uri('fonts/BodoniModa-500i.woff2', 'font/woff2')}) } @font-face { font-family: Lato; src: url(${uri('fonts/Lato-400.woff2', 'font/woff2')}) }`
-
+const pub = new URL('../public/', import.meta.url)
+const uri = (f, type) => `data:${type};base64,${readFileSync(f).toString('base64')}`
+const face = (name, file) => `@font-face { font-family: ${name}; src: url(${uri(new URL(`fonts/${file}.woff2`, pub), 'font/woff2')}) }`
+const fonts = face('Yeseva', 'YesevaOne-400') + face('Sans', 'AlegreyaSans-700')
 const browser = await chromium.launch()
-const shot = async (width, height, html, file, opts = {}) => {
-  const page = await browser.newPage({ viewport: { width, height } })
-  await page.setContent(`<style>${font} * { margin: 0; box-sizing: border-box } body { width: ${width}px; height: ${height}px; overflow: hidden; position: relative; background: #15100d; color: #f3e3c9 }</style>${html}`)
+
+const shot = async (w, h, body, file, opts) => {
+  const page = await browser.newPage({ viewport: { width: w, height: h } })
+  await page.setContent(`<style>${fonts} * { margin: 0; box-sizing: border-box } body { width: ${w}px; height: ${h}px; overflow: hidden; background: #0b0604; color: #ffe9cf }</style>${body}`)
   await page.evaluate(() => document.fonts.ready)
-  await page.waitForTimeout(200)
-  await page.screenshot({ path: new URL(file, root).pathname, ...opts })
+  const out = new URL(file, pub)
+  writeFileSync(out, await page.screenshot(opts))
+  console.log(file, Math.round(statSync(out).size / 1024) + 'KB')
   await page.close()
-  console.log(file, Math.round(statSync(new URL(file, root)).size / 1024) + 'KB')
 }
 
 await shot(1200, 630, `<style>
-  .room { position: absolute; right: 0; top: 0; width: 760px; height: 630px }
-  .room img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; filter: brightness(1.3) }
-  .room::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #15100d 0, #15100dcc 15%, #15100d40 40%, #15100d00 58%), linear-gradient(0deg, #15100d 0, #15100d99 30%, #15100d00 58%) }
-  h1 { position: absolute; left: 50px; bottom: 148px; font: italic 500 172px/1 Bodoni; letter-spacing: -.02em; white-space: nowrap }
-  p { position: absolute; left: 64px; bottom: 54px; font: 400 32px/1.35 Lato }
-</style>
-<div class="room"><img src="${uri('img/room.jpg', 'image/jpeg')}"></div>
-<h1>Da Daniela</h1>
-<p>Pizzeria and Italian restaurant<br>49 Shirland Road, Maida Vale</p>`, 'og.jpg', { type: 'jpeg', quality: 86 })
+  img { position: absolute; width: 1200px; left: 0; bottom: -44px }
+  body::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0604c0, #0b060470 34%, #0b060400 56%) }
+  div { position: absolute; z-index: 1; left: 56px; bottom: 52px }
+  h1 { font: 400 112px/1 Yeseva; letter-spacing: -.01em; margin-left: -4px; white-space: nowrap }
+  p { font: 700 31px/1.32 Sans; margin-top: 20px }
+</style><img src="${uri(process.argv[2], 'image/png')}"><div><h1>Da Daniela</h1><p>Pizza, pasta and your own bottle<br>49 Shirland Road, Maida Vale</p></div>`, 'og.jpg', { type: 'jpeg', quality: 84 })
 
-const icon = (s) => `<style>body { background: #b3291c; display: grid; place-items: center } b { font: italic 500 ${s * 0.8}px/1 Bodoni; color: #fff6e9; translate: ${s * -0.03}px ${s * -0.02}px }</style><b>D</b>`
-await shot(180, 180, icon(180), 'apple-touch-icon.png')
-await shot(32, 32, icon(32), 'favicon-32.png')
+const icon = (s) => `<style>body { display: grid; place-items: center } b { font: 400 ${s * 0.8}px/1 Yeseva; color: #ffb25e; translate: 0 ${s * -0.02}px }</style><b>D</b>`
+await shot(180, 180, icon(180), 'apple-touch-icon.png', { type: 'png' })
+await shot(32, 32, icon(32), 'favicon-32.png', { type: 'png' })
 await browser.close()

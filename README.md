@@ -1,53 +1,51 @@
 # Da Daniela
 
-Website for Da Daniela, the family-run pizzeria and Italian restaurant at 49 Shirland Road, Maida Vale, London W9.
+A speculative site for Da Daniela, the Italian restaurant at 49 Shirland Road, Maida Vale, London W9 2JD.
 
-Plain static HTML, CSS and one small script, built from two content files. No framework, no libraries, nothing to install.
+Live: https://alexwilder-dev.github.io/da-daniela/
 
-**Live:** https://alexwilder-dev.github.io/da-daniela/
+It is a demo. Nothing is booked, ordered or sent from it: booking opens their OpenTable page, and the phone and email links open your own apps.
 
-## The look
+## The evening
 
-The dining room in the evening:
+1. **The table.** The page opens black, a candle is lit, and the room comes up behind it.
+2. **The pizzas.** Scroll and you rise until you are looking straight down at the plate. Twenty pizzas, each with the toppings on the menu. Tap a name, or swipe.
+3. **The bottle.** The glass fills as you scroll, and the wine becomes the rest of the menu.
+4. **The room.** Their photograph, and two of their customers.
+5. **The end of the night.** Hours, directions, booking. Blow out the candle.
 
-- **Their photograph** fills the first screen, graded towards candlelight.
-- **Dark wood**, **candle cream** and the **red** of the poster frame on their brick wall. The pink is left to the blossom.
-- **Bodoni** italic for the name and headings. **Lato** for reading, as on their printed menu.
-
-## The page
-
-1. **First screen**: the room, the name, open or not right now, the address, bring your own wine, and booking.
-2. **Menu**: eleven dishes with prices on one sheet of paper, and everything else underneath.
-3. **A customer**, in their own words.
-4. **49 Shirland Road**: hours, directions, phone, takeaway.
-
-On a phone, Menu, Ring and Book stay under the thumb once the first screen has gone. Without JavaScript the page is complete, minus the live opening line.
+The table, food and wine are 3D models made for this site, not photographs of the restaurant's cooking. The room behind them is the restaurant's own photograph.
 
 ## Preview
 
-```sh
-node build.mjs
-python3 -m http.server 8000 -d dist
-```
+    node build.mjs
+    npx serve dist
 
 Add `?now=2027-01-05T18:40` to the address to see the page at another time.
 
-## Common edits
+## Change things
 
-- **Hours, phone, corkage, booking link**: `content/site.json`. Dates in `unconfirmedDates` show "ring us first" in place of open or closed.
-- **Dishes**: `content/menu.json`. Add `"price": "£9.95"` to a dish and it appears beside the name. `"front": true` puts it on the front of the menu.
-- **Photos**: put the original in `research/photos/`, then `python3 tools/images.py`. `node tools/cards.mjs` redraws the link preview and icons.
+- **Hours, phone, booking link, corkage**: `content/site.json`. Dates in `unconfirmedDates` show "ring us first" instead of a promise.
+- **Dishes**: `content/menu.json`. Add `"price": "£9.95"` to a dish and it moves to the front of its section.
+- **Words and layout**: `src/page.mjs`, `src/site.css`, `src/site.js`.
 
-## Visit ping
+## The pictures
 
-Set a repository variable called `NTFY_TOPIC` (Settings, Secrets and variables, Actions, Variables) and the next build tells that [ntfy.sh](https://ntfy.sh) topic the first time someone opens the page. Without it, the ping is left out. Add `?v=name` to the link you send to see who opened it. Open the site once with `#me` on the end so your own visits aren't counted.
+Made with Blender as a Python module, then sized for the page. None of this is needed to build the site.
 
-## Deploying
+    pip install bpy numpy pillow opencv-python-headless
+    python tools/images.py room room.jpg                  # grade the photograph
+    python tools/3d/table.py room.jpg <jobs>              # the table, the rise, the pour
+    python tools/3d/pizzas.py renders/final 900 16        # one of each pizza
+    python tools/images.py scenes renders                 # size and match the light
+    node tools/cards.mjs renders/out/hero-wide-both.png   # link preview and icons
 
-`.github/workflows/pages.yml` builds and publishes to GitHub Pages on every push to `main`. For the restaurant's own domain, build with `SITE_URL=https://dadaniela.co.uk/`; that also drops the `noindex` tag the demo carries.
+A new pizza is one line in `tools/3d/pizzas.py`, made from the ingredients in `tools/3d/food.py`.
 
-## Before it goes live
+## Deploy
 
-Where every fact came from is in [`research/notes.md`](research/notes.md). To confirm with the restaurant: current menu and prices, corkage, which hours are right, New Year hours, whether they still take OpenTable bookings, and permission for the photograph.
+Pushing to `main` builds and publishes through GitHub Actions. To hear when the demo is opened, set a repository variable called `NTFY_TOPIC` to an [ntfy.sh](https://ntfy.sh) topic.
 
-Fonts under the SIL Open Font Licence.
+Fonts under the SIL Open Font License, in `public/fonts`.
+
+Site by AlexWilder-Dev

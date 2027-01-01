@@ -46,20 +46,27 @@ Left out: "Madonna and Kylie Minogue" as past customers (delivery-app copy, noth
 
 ## Photographs
 
-- `photos/room-w9maidavale.jpg`: the dining room, from their W9 Maida Vale listing. *First screen and link preview.*
+- `photos/room-w9maidavale.jpg`: the dining room, from their W9 Maida Vale listing. *The room section, and out of focus behind the table in every scene.*
 
 Their own [gallery](https://dadaniela.co.uk/gallery/) and About pages hold 27 more, uploaded in June 2021. The site blocks automated downloads, so none have been seen or used. Ask the restaurant for the originals, or save them from the page by hand into `photos/`.
 
 ## Design reasoning
 
-- **The room in the evening.** That is when people come and what the place feels like, so the page is dark and warm and the photograph fills the first screen. The photo was taken in daylight with the colour pushed up. It is graded darker and warmer, with the blossom brought down to a dusky pink; nothing is added, removed or cut out.
-- **Colour.** Dark wood `#15100d`, candlelight `#f3e3c9`, and the red of the poster frame on the brick `#b3291c` for the buttons. The pink belongs to the blossom and appears nowhere else.
-- **Type.** Bodoni, the Italian classic, in italic for the name and headings, like lettering on a trattoria window. Lato for reading, because their printed menu is set in it. They have no logo online, only their name typed out.
-- **The menu is the one sheet of paper on the table.** Eleven dishes with prices first, pizza leading. Everything else opens underneath.
-- **Short on purpose.** The name, the food, one customer, the door. Nothing on the page sends anyone anywhere but here.
-- **First screen on a phone:** the room, open until when, the address, bring your own wine, and Book.
+The idea is **a table for the evening**. People come here at night, with their own bottle, for pizza in a candlelit room with blossom over it. So the page is that evening, in order: the candle is lit, the pizza is chosen, the wine is poured, the night ends.
 
-An earlier version was white and hot pink with the blossom cut out and a map to a nearby bottle shop. It was dropped: wrong mood, too little food, and it advertised someone else.
+- **Opening.** Black, then a candle, then the room. The room behind the table is the restaurant's own photograph, out of focus.
+- **Pizza.** Scrolling lifts you off your chair until you are looking straight down at the plate. All twenty round pizzas are there, each topped with what the menu says and nothing else. Tap a name or swipe.
+- **Bring your own.** The glass fills as you scroll, then the wine fills the screen and becomes the rest of the menu. Corkage is stated once, plainly.
+- **The room.** One real photograph, uncropped, and two customers.
+- **The end of the night.** The same table: crusts, an empty bottle, the candle low. Hours, directions, booking. You can blow the candle out.
+
+**The table, the food and the wine are 3D models made for this site, not photographs of Da Daniela's cooking.** They stand in until there are real ones. The code that makes them is in `tools/3d`.
+
+- **Colour.** Everything comes from the scene: night `#0b0604`, linen in candlelight `#ffe9cf`, flame `#ffb25e` for anything you press, the blossom `#f4a7a8`, and wine `#3b0813` behind the menu.
+- **Type.** Yeseva One for the name and the dishes: full, warm, a little glamorous, and it reads in low light. Alegreya Sans for everything small. They have no logo online, only their name typed out.
+- **Movement.** The scroll is never taken over: the picture follows the finger and stops when it stops. With reduced motion switched on, the scenes change without travelling.
+
+Two earlier versions were scrapped. The first was white and hot pink with a map to somebody else's bottle shop. The second was dark and tidy, and could have been anybody's.
 
 ## What the owners most want from this
 
